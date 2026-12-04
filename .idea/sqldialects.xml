@@ -3,5 +3,6 @@
   <component name="SqlDialectMappings">
     <file url="file://$PROJECT_DIR$/sprint10/sql/agregation and sort.sql" dialect="GenericSQL" />
     <file url="file://$PROJECT_DIR$/sprint10/sql/basic.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/sprint10/sql/relationships in tables.sql" dialect="GenericSQL" />
   </component>
 </project>
