@@ -80,4 +80,151 @@ ORDER BY year_of_purchase DESC;
 
  /*
  JOIN
+ Используется для обьединения таблиц
+
+ INNER JOIN  - объединяет по "внутренней" области, общей для двух таблиц.
+ Показывает таблицу с значениями, связанные поля которых присутствуют в обоих таблицах.
+ Если данные присутствуют только в одной таблице, то в финальную не попадут.
+
+ LEFT OUTER JOIN - предплогает, что в результат слияния войдут все записи из левой (первой) таблицы.
+ Записи из правой (второй) сохраняются только в случае если значение совпадает со значением из 1 таблицы.
+
+ RIGHT OUTHER JOIN - правое внешнее объединение. Предпологается, что данные из правой (второй) таблицы
+ войдут в полном обьеме, а данные из левой только в случае совпадения значений.
+
+ FULL OUTHER JOIN - объединяет все данные из левой и правой таблиц. Если не нашлось совпадений,
+ на месте значения будет NUL
   */
+
+ SELECT c.first_name,
+        c.last_name,
+        i.total
+ FROM invoice AS i
+ INNER JOIN client AS c ON i.customer_id = c.customer_id
+ LIMIT 10;
+
+
+-- обьединение нескольких таблиц
+
+FROM table1
+INNER JOIN table2 ON table1.id = table2.id
+INNER JOIN table3 ON table1.id = tavle3.id
+
+
+/*
+составления списка покупателей с самыми крупными заказами.
+Фильтр данных по средней сумме заказа
+Добавления минимальной и максимальнуй суммы заказа для каждого покупателя
+Кол-во заказов
+ */
+
+SELECT c.first_name,
+       c.last_name,
+       MIN(i.total) AS min_cost,
+       MAX(i.total) AS max_cost
+       ROUND(AVG(i.total), 2) AS average_cost,
+       COUNT(i.total) AS total) AS total_purchases
+FROM invoice AS i
+INNER JOIN client AS c ON i.cutomer_id = c.cutomer_id
+WHERE i.county = 'USA'
+GROUP BY first_name, last_name
+ORDER BY average_cost DESC
+LIMIT 10;
+
+
+-- показать всех артистов и их альбомы
+SELECT art.name,
+       alb.title
+FROM artist AS art
+LEFT OUTER JOIN album AS alb ON art.artist_id = alb.artist_id;
+
+-- результат равен с пред таблицей
+SELECT art.name,
+       alb.title
+FROM album AS alb
+RIGHT OUTER JOIN artist AS art ON art.artist_id = alb.artist_id;
+
+
+/*
+ Таблица однофамильцев пользователей и актеров.
+ Если нет внешних ключей, то связь можно произвести через поля с одинаковыми названиями и похожим содержанием.
+ Главное чтобы тип таких значений соответствовал друг другу
+ */
+SELECT a.actor_id,
+       a.first_name,
+       a.last_name,
+       u.first_name,
+       u.last_name
+FROM actor AS a
+FULL OUTER JOIN user AS u ON a.last_name = u.last_name;
+-- для актеров и пользователей без однофамильцев, поля однофамильцев преобразовались в null
+
+
+/*
+ UNION
+ обьединение таблиц по вертикали.
+ Два правила обьежинения по вертикали:
+    - Извлекать поля из одной таблицы нужно в том же порядке, что и из другой.
+    Число извлекаемых полей тоже должно совпадать.
+    - Типы данных в полях должны соответствовать друг другу.
+    Обьединить поля типа integer и real(число с запятой) - можно
+ */
+
+SELECT i.billing_country,
+       COUNT(i.total) AS total_purchases
+FROM invoice AS i
+WHERE i.billing_country IN ('USA',
+                            'Germany',
+                            'Brazil')
+  AND EXTRACT(YEAR FROM cast(invoice_date AS date)) = 2009
+GROUP BY i.billing_country
+UNION -- объединение таблиц
+SELECT i.billing_country,
+       COUNT(i.total) AS total_purchases
+FROM invoice AS i
+WHERE i.billing_country IN ('USA',
+                            'Germany',
+                            'Brazil')
+  AND EXTRACT(YEAR FROM cast(invoice_date AS date)) = 2013
+GROUP BY i.billing_country;
+
+-- UNION не дублирует данные, если строка в обоих таблицах полностью идентична
+-- UNION ALL заносит полностью все значения, в том числе полные дубликаты.
+
+-- обьединение нескольких запросов
+запрос1
+UNION ALL
+запрос2
+UNION ALL
+запрос3;
+
+/*
+Подзапросы в FROM
+Можно сначала собрать нужные значения в таблицу, а затем из ее данных получить нужную информацию.
+
+Например нужно отобрать возрастные рейтинги фильмов с самым большим средним значением цены аренды,
+затем посчитать среднее от пяти отобранных значений. Нахождение средних значений от средних значений.
+Сначала считается средняя цена аренды фильма для каждого рейтинга, затем поместить результат в AVG
+*/
+
+SELECT AVG(best_rating.average_rental)
+FROM (SELECT m.rating,
+             AVG(m.rental_rate) AS average_rental
+      FROM movie AS m
+      GROUP BY m.rating
+      ORDER BY average_rental DESC
+          LIMIT 5) AS best_rating;
+
+/*
+ Подзапросы в WHERE
+ Когда нужно собрать всю информацию о пользователях, которые оформили самые крупные заказы.
+ СНачала надо найти таких пользователей.
+Затем вывести о них информацию
+ */
+SELECT  *
+FROM client
+WHERE customer_id IN (SELECT customer_ID
+                      FROM invoice
+                      GROUP BY customer_ID
+                      ORDER BY SUM(total) DESC
+                      LIMIT10 );
