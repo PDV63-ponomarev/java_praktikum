@@ -7,5 +7,6 @@
     <file url="file://$PROJECT_DIR$/sprint11/CRUD/2_create_update_delete.sql" dialect="GenericSQL" />
     <file url="file://$PROJECT_DIR$/sprint11/CRUD/3_inserts.sql" dialect="GenericSQL" />
     <file url="file://$PROJECT_DIR$/sprint11/CRUD/4_update_delete.sql" dialect="GenericSQL" />
+    <file url="file://$PROJECT_DIR$/sprint11/work_with_bd/1_preparation.sql" dialect="GenericSQL" />
   </component>
 </project>
