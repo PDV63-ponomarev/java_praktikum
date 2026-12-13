@@ -27,3 +27,22 @@ CREATE TABLE cat_post(
         FOREIGN KEY (author_id)
         REFERENCES cat_user (id)
 );
+
+
+INSERT INTO public.cat_post(author_id, description, photo_url, creation_date)
+VALUES ('tom', 'Tom"s cat 1', 'someurl.com', current_timestamp),
+       ('tom', 'Tom"s cat 2', 'someurl.com', current_timestamp),
+       ('tom', 'Tom"s cat 3', 'someurl.com', current_timestamp);
+
+INSERT INTO public.cat_post(author_id, description, photo_url, creation_date)
+VALUES ('grumpy', 'Gtumpi-pumpi', 'someurl.com', '2024-12-14 09:15:00'),
+       ('grumpy', 'Gtumpi-dumpi', 'someurl.com', '2024-12-14 09:30:00'),
+       ('grumpy', 'Gtumpi-bumpi', 'someurl.com', '2024-12-14 09:00:00');
+
+INSERT INTO public.cat_post(author_id, description, photo_url, creation_date)
+VALUES ('puss_in_boots', 'pussy-jusi', 'someurl.com', '2025-12-14 09:15:00'),
+       ('puss_in_boots', 'gusi_pussi', 'someurl.com', '2025-12-14 09:30:00'),
+       ('puss_in_boots', 'wompa-lompa', 'someurl.com', '2025-12-14 09:00:00');
+
+-- DELETE FROM public.cat_post;
+-- SELECT * FROM  public.cat_post;
