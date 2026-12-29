@@ -1,0 +1,11 @@
+Код запуска встроенного контейнера сервлетов выглядит примерно так.
+
+public class Main {
+    public static void main(String[] args) {
+        SomeServletContainer.start();
+        SomeServletContainer.addServlet(new MyFancyServlet());
+    }
+}
+
+Такой контейнер готов к использованию. Он содержит методы start и addServerlet
+один позволяет программно запускть контенер из приложения, а второй добавлять сервелер

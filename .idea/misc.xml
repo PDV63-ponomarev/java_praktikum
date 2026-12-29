@@ -5,6 +5,8 @@
     <option name="originalFiles">
       <list>
         <option value="$PROJECT_DIR$/sprint8/pom.xml" />
+        <option value="$PROJECT_DIR$/sprint13/pom.xml" />
+        <option value="$PROJECT_DIR$/spring_without_boot_4/pom.xml" />
       </list>
     </option>
   </component>
